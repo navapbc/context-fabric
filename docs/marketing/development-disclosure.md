@@ -21,26 +21,23 @@ own environment.
 
 The first versions were workspace and context-catalog designs. They tested how
 an agent should find useful sources, follow relationships and tell the
-difference between maintained facts and unsupported assumptions. The current
-Org, Bounded Context and Individual contracts grew from those trials. They
+difference between maintained facts and unsupported assumptions. The Org, Bounded Context and Individual contracts grew from those trials. In version 0.4 they gave way to plain Markdown, after an adopter showed that a simpler shape kept everything its people and agents used. They
 define what belongs at the organization, team and personal levels.
 
 The framework also needed to travel across agent tools and make the first
 useful step easy. That meant repeatedly cutting setup steps, reducing the
 context an agent has to load and keeping private configuration out of shared
 documents. The starting paths for individuals, teams and organizations came
-from that work. The [product strategy](strategy.md) describes where I want the
-project to go.
+from that work.
 
 ## 2. The stack and AI tooling
 
-Context Fabric keeps the context itself in plain, portable formats: YAML and
-Markdown, with JSON Schema defining the contracts. Bash, jq and yq handle
-validation, generation and maintenance. Git records changes, and GitHub Actions
-runs the repository checks. OpenSpec, ShellCheck, check-jsonschema and
-skills-ref support contributors. The [tool routes guide](../tool-routes.md#tools-by-the-work-you-do)
-explains which tools each activity needs, and
-[framework.json](../../framework.json) records versions.
+Context Fabric keeps the context itself in plain Markdown, checked by one small
+Python script. Through version 0.3 it was YAML with JSON Schema contracts, and
+Bash, jq and yq handled validation, generation and the framework's own tests.
+Now Python tests check the repository, Git records changes, and GitHub Actions
+runs the tests, a gitleaks secret scan and OpenSpec validation. OpenSpec
+supports contributors, and the changelog and git tags record versions.
 
 I led the development sessions that used the tools below, and my team will test
 the results further. This is not a complete record of every tool or model used
@@ -82,17 +79,13 @@ Agents turned that direction into code and artifacts, generating and revising
 code and tests in response to feedback. I have no training or expertise in
 writing code and do not claim any. I cannot say which lines a person has
 reviewed, and I make no claims about the code's security. Security reviews are
-welcome. Because skills load into other people's agents, a scan checks every
-shipped skill offline with [Cisco's skill-scanner](https://github.com/cisco-ai-defense/skill-scanner), pinned in
-[framework.json](../../framework.json). It uses deterministic analyzers only, so
-no model or network call is involved, and CI fails when it cannot run. It is a
-tripwire for known patterns, not a trust gate: a passing scan does not make a
-skill safe, and it did not flag a prose-only instruction attack in testing. See
-the [security policy](../../.github/SECURITY.md).
+welcome. Because skills load into other people's agents, changes to them are
+routed to the maintainer for review; no scanner reliably catches an unsafe
+instruction written as ordinary prose. See the [security policy](../../.github/SECURITY.md).
 
 The [contribution process](../../.github/CONTRIBUTING.md) requires validation and review
 for specific changes. Those checks do not prove that every fact or behavior is
 correct. The current framework's formal
-[onboarding rehearsal](../review-and-rehearsal.md) is still tracked separately
+[onboarding rehearsal](../experiments/README.md) is still tracked separately
 from the earlier trials my teammates supported. Context Fabric remains
 [pre-release](../../README.md#status).

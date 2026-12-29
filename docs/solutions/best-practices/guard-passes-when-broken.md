@@ -20,6 +20,9 @@ tags:
   - red-green
 ---
 
+> Historical record. These scripts were retired in 0.4; the cited file paths refer to the 0.3.0 tag. The practice still applies to the catalog check.
+
+
 # A guard must be seen to fail: checks that passed while the thing they guard was broken
 
 ## Context

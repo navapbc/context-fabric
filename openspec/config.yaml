@@ -1,32 +1,38 @@
 schema: spec-driven
 
 context: |
-  Context Fabric is a schema-forward framework for organizational context.
-  Three nested, versioned document tiers carry facts, and a deterministic
-  generator projects them into standalone views an agent reads directly:
+  Context Fabric is plain Markdown that tells agents how to reach an
+  organization's systems and which links each unit of work needs. Adopters
+  copy template/ into their own repositories:
 
-    Org             - systems, interfaces, maintainers. Shared facts.
-    Bounded Context - the context one set of workflows needs. References
-                      and extends Org facts; never copies them.
-    Individual      - machine bindings. The ONLY tier where local paths and
-                      secret references (op://, never a secret value) may live.
+    Catalog         - systems/<prefix>-<system>.md, one page per system: how to
+                      request access, connect, sign in, check access and query.
+    View            - units/<unit>/ folders of anchors (link + purpose) per
+                      system, plus shared/ for every unit. Links to a catalog
+                      in the same or a sibling checkout; never restates it.
+    Personal setup  - one line in a person's own assistant instructions and an
+                      environment file per token-based system page, outside
+                      every checkout. Never written into a repository.
+
+  template/scripts/check.py (standard-library Python 3.11+) enforces the rules;
+  example/ is a fictional catalog and view. Nothing is generated.
 
   Capabilities this repository governs, one spec each:
     org-contract, bounded-context-contract, individual-contract,
     view-contract, view-generation, validation, release-mechanics,
     individual-setup, skill-bundles, test-isolation, repository-entry, no-clone-bundle, repository-checks, context-estimation, human-reader, product-branding, onboarding-and-maintenance-docs, framework-versioning, and one per shipped skill.
+    (Until reset-to-markdown-catalog is archived; it replaces this list with
+    systems-catalog, catalog-views, personal-setup, catalog-check,
+    catalog-template, catalog-skills and the unchanged ones.)
 
   Conventions:
-    - Documents are YAML; contracts are JSON Schema (Draft 2020-12), one
-      directory per tier per integer contract version.
+    - Catalogs and views are Markdown whose folder layout is the structure;
+      there are no schemas or generated files.
     - Every path the framework creates is lowercase-kebab ASCII. macOS and
       Windows are case-insensitive while Linux is not, so mixed case produces
       checkouts that work on one machine and break on another.
-    - Shell is POSIX/bash. Framework development and its gate are supported
-      and verified on GNU/Linux. User-facing scripts keep their BSD (macOS)
-      compatibility on a best-effort, unverified basis; the container launcher
-      and the pre-push hook run on the host and stay Bash 3.2 and BSD
-      compatible.
+    - Code is standard-library Python 3.11+. There are no shell scripts and
+      nothing to install beyond Python, gitleaks and OpenSpec.
     - Conventional commits.
     - This repository is PUBLIC. Shipped examples are fully fictionalized.
       Only the explicitly authorized public maintainer credit in the README
@@ -44,26 +50,25 @@ rules:
       public repository. An archived change is therefore the ONLY public record
       of why a capability beat its alternatives. A practice that is optional at
       change one is absent by change ten, so this is required from the first
-      change and enforced by tests/openspec.test.sh.
+      change and enforced by tests/test_repo.py.
     - >-
       State reasoning without naming a real internal program, system, client,
       or person. This tree is public and is screened like any other published
       prose.
     - >-
       Set `skip_specs: true` for a change that ships no capability: shipped
-      examples, the marketing package, release notes, a tool version bump, and
-      anything under openwiki/.
+      examples, the marketing package, release notes, and a tool version bump.
 
   specs:
     - >-
       A spec states what the system does, in terms a reader outside this
-      repository can check. It never restates a fact that belongs in a governed
-      document (a system's URL, a maintainer, an interface) -- those live in
-      documents/ and reach agents through generated views, and duplicating one
-      here creates a second source of truth that drifts silently.
+      repository can check. It never restates a fact that belongs in a catalog
+      or view (a system's URL, a maintainer, an interface) -- those live in
+      adopters' checkouts and in example/, and duplicating one here creates a
+      second source of truth that drifts silently.
     - >-
-      Do not restate schema field lists. Point at the contract under schemas/
-      and describe the behavior the contract enables.
+      Do not restate the page or anchor shape line by line. Point at
+      template/ and describe the behavior the check enforces.
 
   tasks:
     - >-
@@ -75,15 +80,10 @@ operations:
   apply:
     guidance:
       - >-
-        The containerized gate (bash tests/gate-container/gate.sh) must exit 0
-        locally before a push; native tests/run.sh is for selections and
-        diagnostics. In CI tests/run.sh
-        exits 3 with only REAL_NAMES_NOT_VALIDATED, which the workflow accepts;
-        any other skipped-stage code fails the job by design.
-      - >-
-        Every new skip needs a SCREAMING_SNAKE code. An uncoded skip is a usage
-        error, because a skip CI cannot classify is exactly the one it must
-        refuse.
+        Before a push, run `python3 -m unittest discover -s tests` and
+        `python3 -m unittest discover -s template/tests`, and
+        `openspec validate --all --strict`. CI runs the same plus gitleaks.
+        A skipped test must say why in its skip message.
   archive:
     guidance:
       - >-

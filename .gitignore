@@ -1,11 +1,3 @@
-# Individual documents bind a person's machine and are the only tier that may
-# carry secret references. They are never shared through this repository.
-documents/**/individual/*.yaml
-individual.yaml
-# The copy scripts/migrate.sh keeps of a document it migrates. An Individual
-# document's copy carries the same secret references, and does not end in .yaml.
-*.contract-*.bak
-
 # Planning and research artifacts stay local. This repository is public, and
 # those documents carry internal program and system detail that the framework
 # itself does not. They are the maintainer's working record, not a deliverable.
@@ -24,15 +16,14 @@ docs/research/
 /.cursor/skills/openspec-*/
 /.cursor/commands/opsx-*.md
 
-# The maintainer's exact real-name screening list (tests/lib/real-name-patterns.txt
-# holds the committed generic patterns).
+# The maintainer's exact real-name screening list, read by tests/test_repo.py.
 tests/local/
 
 # Secrets and per-machine state, never committed.
 .env
 .env.*
 *.local
-.context-fabric/branding.local.yaml
+__pycache__/
 
 # OS / editor metadata
 .DS_Store
@@ -43,13 +34,3 @@ Icon?
 
 # Dependencies / build output
 node_modules/
-
-# --- Negations, last so they win ---
-
-# The one shipped Individual document is fictional and is committed on purpose.
-!documents/examples/individual/example-practitioner.yaml
-
-# Nothing under tests/fixtures/ is ever ignored: a fixture named for a finding
-# code must reach the validator exactly as written.
-!tests/fixtures/
-!tests/fixtures/**

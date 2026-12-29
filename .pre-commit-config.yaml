@@ -1,0 +1,19 @@
+# Opt in with `pre-commit install`. The same checks run in CI.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: repo-tests
+        name: repository tests
+        entry: python3 -m unittest discover -s tests
+        language: system
+        pass_filenames: false
+      - id: check-tests
+        name: catalog check tests
+        entry: python3 -m unittest discover -s template/tests
+        language: system
+        pass_filenames: false
+        files: ^template/
