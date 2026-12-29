@@ -34,26 +34,23 @@ asks a few questions and names the next skill.
 | Fix a wrong or moved link | a view | a small pull request | [`.agents/skills/handle-corrections/SKILL.md`](.agents/skills/handle-corrections/SKILL.md) |
 | Keep it current | a catalog or view | a checked change, review and periodic sweep | [`.agents/skills/keep-current/SKILL.md`](.agents/skills/keep-current/SKILL.md) |
 
-## Skills need no installation
+## What you need
 
-A skill is a folder with a `SKILL.md`. Point your agent at it in a copy of this
-repository and follow it; nothing is installed. A new catalog or view starts as
-a copy of [`template/`](template/), which carries its own check. This
-repository is public: anyone can clone or download it without an organization
-account.
+This repository is public: anyone can clone or download it without an
+organization account. Point your agent at a skill's `SKILL.md` in your copy;
+nothing is installed. A new catalog or view starts as a copy
+of [`template/`](template/), kept outside this repository.
 
-The check, `python3 scripts/check.py` in your checkout, needs Python 3.11 or
-newer. Without it your agent can still read and draft, but the result is
-unchecked and must be called that.
+The check, `python3 scripts/check.py` in your copy, needs Python 3.11 or newer.
+Without it your agent can still read and draft, but the result is unchecked and
+must be called that.
 
-Private sources keep their existing access rules. An inaccessible source is a
-gap, not permission to invent its contents. Credentials, secret-manager
-references and personal paths never go in a catalog or view; see
-[conventions](docs/conventions.md).
+An inaccessible source is a gap, not permission to invent its contents.
+Credentials, secret-manager references and personal paths never go in a catalog
+or view; see the [rules](template/docs/rules.md#what-never-goes-here).
 
 ## For the assisting agent
 
 Using an existing catalog or view: follow its own `AGENTS.md`. Starting or
 changing one: read the skill for the task and the shared rules it links. Keep
-new checkouts outside this framework repository, in a location the person
-chooses.
+new repositories outside this one, in a location the person chooses.

@@ -1,14 +1,11 @@
-# Planning and research artifacts stay local. This repository is public, and
-# those documents carry internal program and system detail that the framework
-# itself does not. They are the maintainer's working record, not a deliverable.
+# Planning and research notes stay local; this repository is public.
 docs/plans/
 docs/research/
 .context/compound-engineering/
 /.ce/
 /.compound-engineering/
 
-# Generated contributor skills and commands. `openspec init` or `openspec update`
-# writes them for a contributor's tools; they are not part of the product surface.
+# OpenSpec writes these for each contributor's tools; they are not shipped.
 /.agents/skills/openspec-*/
 /.agents/skills/.openspec-target
 /.claude/skills/openspec-*/

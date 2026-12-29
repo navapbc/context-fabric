@@ -29,5 +29,5 @@ Open files in this order, and stop when you have the answer.
 - **Fix as you go.** If a link or step here is wrong or has moved, tell the person and offer to correct it. If they agree, use a new branch, apart from the task's own work.
 - **Signing in.** Use the person's own method for credentials. Never ask for a token in chat, print one, or pass one as a command argument.
 - **Reliance.** Check the live page before relying on details, and say what you could not verify. Heed `Status: unverified` and caveats.
-- **Code checkouts.** Read-only unless the person asks for a code change. Before changing one, read its own instruction files; they may not have loaded.
+- **Code repositories.** Read-only unless the person asks for a code change. Before changing one, read its own instruction files; they may not have loaded.
 - **Missing folders.** If a folder named here is missing, ask once where it is, and remember it in the person's own settings or memory, never here.

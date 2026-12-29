@@ -5,18 +5,16 @@
 Plain Markdown that tells agents how to reach an organization's systems (a catalog) and which links each unit needs (views), with personal setup kept on each person's machine.
 
 - [Start here](START-HERE.md): the decision table of skills and the first-use prompt.
-- [Repository agent routing](AGENTS.md): maintainer versus product-work entry.
-- [Conventions](docs/conventions.md): layout, anchors, sharing, splitting checkouts and what the check enforces.
+- [Repository agent routing](AGENTS.md): using a catalog or view versus changing this framework.
 - [Template](template/README.md): the skeleton to copy for a new catalog or view.
+- [Rules](template/docs/rules.md): page and anchor formats, sharing, and what the check enforces.
 - [Example view](example/harbor-views/AGENTS.md): the fictional Harbor Line view.
 - [Example catalog](example/harbor-systems/AGENTS.md): the fictional Harbor Line catalog.
-- [Migrating from 0.3](docs/migrating-from-0.3.md): from Org, Bounded Context and Individual documents.
-- [Use cases](docs/marketing/use-cases.md): individual, team and organizational starting points.
-- [Experiments](docs/experiments/README.md): observations, limits and pending tests.
-- [Contributing](.github/CONTRIBUTING.md): spec-driven framework changes and verification.
 - [Start here skill](.agents/skills/start-here/SKILL.md): routes to the right skill.
 - [Describe systems skill](.agents/skills/describe-systems/SKILL.md): catalog pages.
 - [Build a view skill](.agents/skills/build-view/SKILL.md): units and anchors.
 - [Personal setup skill](.agents/skills/personal-setup/SKILL.md): one instruction line and token files.
 - [Handle corrections skill](.agents/skills/handle-corrections/SKILL.md): fix as you go.
 - [Keep current skill](.agents/skills/keep-current/SKILL.md): checks, review and sweeps.
+- [Migrating from 0.3](docs/migrating-from-0.3.md): from the YAML documents to catalogs and views.
+- [Contributing](.github/CONTRIBUTING.md): spec-driven framework changes and verification.
