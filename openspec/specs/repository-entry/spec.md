@@ -12,17 +12,6 @@ The tracked ignore rules SHALL ignore root-local `.ce/` and `.compound-engineeri
 - **WHEN** both local planning directories are created in a checkout with no repository-specific local exclude file
 - **THEN** Git reports both directories as ignored by the tracked `.gitignore`
 
-### Requirement: One use-case guide
-The repository SHALL maintain individual, team and organization guidance in `docs/marketing/use-cases.md`, with one named section per audience. It SHALL NOT keep separate audience pages, and no document SHALL link to one. Marketing pages SHALL NOT be labeled as drafts.
-
-#### Scenario: Audience link
-- **WHEN** a document points a reader at individual, team or organization guidance
-- **THEN** the link targets the matching named section in `use-cases.md`
-
-#### Scenario: Retired audience page
-- **WHEN** a contributor restores `individuals.md`, `teams.md` or `organizations.md`, or links to one
-- **THEN** the docs test fails
-
 ### Requirement: Pull request template
 The repository SHALL provide a pull request template at `.github/pull_request_template.md` that asks for a summary, the OpenSpec change or the reason it is exempt, and verification evidence, and SHALL NOT require a tracker ticket. `.github/CONTRIBUTING.md` SHALL direct contributors to write pull request bodies to that template, including when the body is composed outside the GitHub web form. `AGENTS.md` SHALL route an agent that opens a pull request to the template without exceeding its hand-written line limit.
 
@@ -53,11 +42,15 @@ The repository README SHALL explain the catalog, view and personal setup model, 
 - **THEN** they meet the model, the fictional example and a link to start one task before positioning and the repository map
 
 ### Requirement: Entry surfaces keep distinct jobs
-The repository SHALL keep separate entry surfaces for repository discovery in `README.md`, guided task startup in `START-HERE.md`, agent routing in `AGENTS.md`, and the machine-readable index in `llms.txt`. `START-HERE.md` SHALL own the complete copyable first-use prompt and SHALL lead with a decision table mapping each situation to the skill that starts it, named by path. No other entry surface SHALL repeat the prompt.
+The repository SHALL keep separate entry surfaces for repository discovery in `README.md`, guided task startup in `START-HERE.md`, agent routing in `AGENTS.md`, and the machine-readable index in `llms.txt`. `START-HERE.md` SHALL own the complete copyable first-use prompt and SHALL lead with a decision table mapping each situation to the skill that starts it, named by path. No other entry surface SHALL repeat the prompt. `llms.txt` SHALL list only files an agent opens to use, start or change a catalog or view, or to contribute to the framework.
 
 #### Scenario: Guided first use
 - **WHEN** a reader follows the README's first-task link
 - **THEN** `START-HERE.md` supplies the decision table, the complete prompt and links to the skills and the template
+
+#### Scenario: An agent reads the index
+- **WHEN** an agent reads `llms.txt`
+- **THEN** every entry is a file on one of those paths, and the build history and disclosure are not listed
 
 ### Requirement: Users are pointed at skills and the template
 User-facing entry documents SHALL direct users to skills and to the copyable template, and SHALL NOT link a framework maintenance script under `scripts/` by path.
@@ -65,3 +58,17 @@ User-facing entry documents SHALL direct users to skills and to the copyable tem
 #### Scenario: A user looks for how to start
 - **WHEN** a user reads `START-HERE.md`
 - **THEN** every route names a skill or the template, and no route names a framework maintenance script
+
+### Requirement: Use cases live in the README
+The README SHALL describe how individuals, teams and organizations can use Context Fabric in one section, after the model, the example and the first task. The repository SHALL NOT keep a separate use-case or audience page.
+
+#### Scenario: A reader looks for team guidance
+- **WHEN** a reader wants to know how a team would use Context Fabric
+- **THEN** the README answers it, and no other page repeats it
+
+### Requirement: Framework documents sit directly in docs
+Tracked framework documents under `docs/` SHALL sit directly in `docs/`, with no tracked subfolders. Git-ignored local folders such as `docs/plans/` are exempt.
+
+#### Scenario: A contributor adds a document
+- **WHEN** a contributor adds a framework document
+- **THEN** it goes in `docs/` itself, not in a new subfolder
