@@ -2,11 +2,29 @@
 
 All notable changes to Context Fabric are documented here.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), applied as described in [Framework versions](maintenance-interface.md#framework-versions).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), applied as described in [Framework versions](../.github/CONTRIBUTING.md#framework-versions).
 
-Org and Bounded Context documents carry per-document changelogs (`<document-id>.CHANGELOG.md`) and integer release counters. Individual documents do not. This file tracks the framework, not authored documents.
+This file tracks the framework. Catalogs and views built from the template keep their history in version control.
 
 ## [Unreleased]
+
+### Added
+- A copyable `template/` for a systems catalog, a view, or both: Markdown files whose folder layout is the structure, an `AGENTS.md` routing table, contribution rules, session setup, test questions, and `scripts/check.py`, a standard-library Python check (3.11 or newer) with its unit tests.
+- A fictional `example/`: the Harbor Line catalog of 25 systems and a view with two practices and one client engagement, in sibling checkouts.
+- `docs/conventions.md` and `docs/migrating-from-0.3.md`.
+
+### Changed
+- BREAKING: the six product skills are now `start-here`, `describe-systems`, `build-view`, `personal-setup`, `handle-corrections` and `keep-current`. None has wrapper scripts. The migration guide maps the old names.
+- The repository is verified by one standard-library Python test suite, `tests/test_repo.py`, plus the check's unit tests, a gitleaks scan and `openspec validate` in CI. CI no longer regenerates, builds or uploads anything.
+- PR attribution is a footer to paste from `docs/pr-attribution.md`; a project states its choice in its own `AGENTS.md`.
+- The framework version is the changelog heading and the git tag; `.github/CONTRIBUTING.md` states the increment rule.
+
+### Removed
+- BREAKING: the Org, Bounded Context, Individual and view contracts, `schemas/`, `templates/`, `documents/`, generated `views/`, the human reader, the no-clone bundle, context estimation, correction proposals, and the scripts that served them (`validate`, `generate`, `render-templates`, `scaffold`, `release`, `migrate`, `accept-upstream`, `propose`, `reconcile-individual`, `setup-individual`, `bootstrap-solo`, `build-bundle`, `bundle`, `estimate-context`, `check-tools`), with their finding codes.
+- BREAKING: `scripts/` and `framework.json`. The shell test harness, containerized gate, finding-code registry, hook installer, skill content scanner, version script, PR attribution formatter and contributor-wiki generator (with `openwiki/`) are gone. `.context-fabric/branding.yaml` is no longer read.
+
+### Migration
+- `v0.3.0` remains tagged. Move Org systems to catalog pages, Bounded Context anchors to unit folders, and Individual bindings and secret references to personal instructions and environment files, as `docs/migrating-from-0.3.md` describes.
 
 ## [0.3.0] - 2026-10-16
 

@@ -10,11 +10,21 @@ One entry per attempt. Keep it short: what was tried, what happened, and what th
 
 ## Decisions taken during execution
 
+### Reset to a Markdown catalog (2026-12-29)
+
+An adopter rebuilt its context from Org and Bounded Context documents into plain Markdown: one page per system, one folder per product with an anchor file per system, a 400-word README limit, identical copies for shared anchors, and a single standard-library check. It kept every behavior its people and agents used in about 3k lines, against the framework's 52k. Version 0.4 adopts that model; the YAML contracts, generator, reader, bundle and their scripts are retired, and `v0.3.0` keeps them. The reasoning and the rejected alternatives are in the archived OpenSpec change `reset-to-markdown-catalog`.
+
+Observed while building it, by fresh agent sessions with no prior context:
+
+- **Routing (observed).** Ten test questions over the fictional example, six in the view and four in the catalog, all routed to the right file, including an ambiguous unit name and a refusal to look up a secret. One gap: the logs page did not say it was internal-only, so the network-access step was found only by search; the page was fixed.
+- **Skills (observed).** describe-systems, build-view, handle-corrections and keep-current were followed end to end on a copy of the template, each reaching a clean check. The walkthrough found missing instructions for anchors that need an unmerged catalog page, the form of `Status: unverified`, tokens in check-access commands, and renaming the template's example files; all were added. The check still does not flag leftover `<...>` placeholders.
+- **Colleague rehearsal (not run).** Protocol: a colleague outside the maintainer team, with only this repository's URL, copies `template/`, adds three system pages and one unit for their own work, runs the check, and asks the test questions in a fresh session. Record what they needed help with. Outreach waits on this and on owner approval.
+
 ### Shell performance -- scan cached rows per lookup (2026-10-01)
 
 A Bash scan of every cached index row improved small inputs but regressed on
 1,024-row trials. Bounded indexed buckets replaced it. Measurements and retained
-contracts are in [the performance report](../test-performance.md). Trial scripts
+contracts are in the performance report (retired in 0.4; see the v0.3.0 tag). Trial scripts
 and raw receipts remain outside the repository.
 
 ### Shell performance -- normalize keys with default numeric formatting (2026-10-01)
@@ -302,7 +312,7 @@ attributable overhead**; this paper evaluation adds no new timing result.
 
 ### 2026-09-30 -- skill activation and behavioral evidence
 
-The [activation record](../../tests/skills-activation.md) reports three selection
+The [activation record](https://github.com/navapbc/context-fabric/blob/v0.3.0/tests/skills-activation.md) reports three selection
 runs: **20/20, 19/20, 20/20**. Each fresh Codex CLI 0.158.0-alpha.2.1 session
 classified 20 intents in a batch, using configured model `gpt-6-astra`; the served
 model identity is unverified. This is a selection smoke evaluation, not 60
@@ -513,7 +523,7 @@ acceptance or hosted CI gates below.
 No colleague result, approval, elapsed time, intervention count or successful
 adoption is claimed. The marketing drafts remain gated on owner approval and
 the rehearsal before outreach. The unresolved procedure and acceptance record
-live in [review and rehearsal](../review-and-rehearsal.md#run-the-colleague-onboarding-rehearsal).
+live in the colleague rehearsal protocol below.
 
 ### Adopter document templates -- fresh-agent bootstrap not run
 
@@ -528,7 +538,7 @@ are untested. The change came from one adoption trial.
 
 The provider/account, spend ceiling and generation run await the owner's
 decision. No generated wiki, token usage, dollar spend, or measured upkeep is
-claimed. The [maintenance procedure](../maintenance-interface.md#contributor-wiki-generation-local-implementation-live-acceptance-pending)
+claimed. The [maintenance procedure](https://github.com/navapbc/context-fabric/blob/v0.3.0/docs/maintenance-interface.md#contributor-wiki-generation-local-implementation-live-acceptance-pending)
 now describes the wrapper and proposed egress scope: the committed framework
 clone and its history are accessible to the generator, ignore rules are not an
 access-control boundary, and the shell tool is not a filesystem sandbox.

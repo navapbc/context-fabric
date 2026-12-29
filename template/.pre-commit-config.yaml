@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: context-check
+        name: context check
+        entry: python3 scripts/check.py
+        language: system
+        pass_filenames: false
+      - id: context-check-tests
+        name: check script tests
+        entry: python3 -m unittest discover -s tests
+        language: system
+        pass_filenames: false
+        files: ^(scripts/check\.py|tests/)

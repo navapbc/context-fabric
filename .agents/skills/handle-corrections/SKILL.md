@@ -1,29 +1,20 @@
 ---
 name: handle-corrections
-description: Report, review, accept or decline a correction to a Context Fabric document. Use when a fact in a view, or in a document someone else maintains, is wrong, or when a maintainer has a correction proposal to handle.
+description: Fix a wrong or moved link, step or fact in a Context Fabric catalog or view while working. Use when an anchor is broken, a page moved, an access step changed, or a person says something in a view is wrong.
 license: Apache-2.0
-compatibility: Filing and declining a proposal needs a Context Fabric checkout, bash, yq 4 and jq. Reading a proposal and drafting its text need no tools. A no-clone bundle has no proposal script.
-metadata:
-  version: "1"
+compatibility: Needs git access to the checkout to propose a change. Reporting the problem needs no tools.
 ---
 
 # Handle corrections
 
-Never edit a document you do not maintain, and never put a credential or a path that resolves on one machine in evidence. The shared rules are in [shared rules](../start-here/references/shared-rules.md).
+Fix as you go, but only with the person's agreement, and never inside the task's own work.
 
-A no-clone bundle has no proposal script: draft the proposal text there and file it from a checkout.
+1. **Tell the person** what is wrong, where (file and anchor or section), and what you think is right, with the evidence you saw. If you could not verify the new value, say so.
+2. **Ask** whether to correct it now. If they decline, carry on with the task and mention it again at the end.
+3. **Correct it on a new branch** from the checkout's default branch, apart from any other work. Change only the anchor or section that is wrong. If you could not verify the new value, add `- Status: unverified: <what is missing>` to it. If the anchor is shared, change every copy listed in its `Shared by` line.
+4. **Run the check** and fix what it reports.
+5. **Open a pull request** following the checkout's `CONTRIBUTING.md`, saying what was wrong and how you know. A fix in a unit the person does not maintain, or on a catalog page, needs a maintainer's review.
 
-Ask first: is the person the **reader** who found the problem, or the **maintainer** who owns the document?
+If the person cannot change the checkout, draft the pull request text or an issue for its maintainers instead, and leave the files alone.
 
-## A reader reports a wrong fact
-
-1. Identify the document, the field path (for example `$.systems[0].name`), what it says now, what it should say, and the evidence. Evidence is what was observed and where, never a credential.
-2. Search existing proposals for the same field before filing another.
-3. Run `scripts/propose.sh --help`, then file with `--dry-run` and show the record. File it for real only after the person confirms. The proposer is a team or role alias, never a person's name.
-4. Tell them where the record landed: beside the documents root that holds the document, or under the binding's `output_root/proposals/` when the document is someone else's. Hand it to the maintainer. Do not edit the document.
-
-## A maintainer reviews a proposal
-
-5. Read the record and check its evidence against the source. Ask whether the correction is right, and say what you could not verify.
-6. **Accept:** edit the document you own, then cut a release with the proposal's identifier through [validate-and-generate](../validate-and-generate/SKILL.md), which previews the tag and notes and asks before any publication. The release links back to the proposal.
-7. **Decline:** run `scripts/propose.sh --decline <record> --reason <text>`. The reason is required and stays with the record.
+See [shared rules](../start-here/references/shared-rules.md).

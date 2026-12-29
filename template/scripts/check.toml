@@ -1,0 +1,24 @@
+# Settings for scripts/check.py. Edit these when you copy the template.
+
+# Every system page and view file is named <prefix>-<system>.md.
+prefix = "example"
+
+# Folder names. Rename units_dir to products, practices or teams if that reads better.
+systems_dir = "systems"
+units_dir = "units"
+shared_dir = "shared"
+
+# Longest a unit README may be, in words.
+readme_words = 400
+
+# A view whose catalog lives in another checkout names that checkout's folder here.
+# The check looks for it beside this one, or takes --catalog <path>. Leave empty
+# when systems/ is in this checkout.
+catalog = ""
+
+# Vendor documentation and support sites. Allowed in system pages and unit READMEs,
+# never as an anchor link.
+doc_hosts = ["github.com", "docs.github.com", "pre-commit.com"]
+
+# Markdown files the secret and name checks skip, relative to this checkout.
+ignore = []

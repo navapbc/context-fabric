@@ -9,5 +9,5 @@
 
 ## Verification
 
-<!-- The commands you ran and what they returned, for example the exit code of
-     `bash tests/gate-container/gate.sh`. Say what you did not test. -->
+<!-- The commands you ran and what they returned, for example
+     `python3 -m unittest discover -s tests`. Say what you did not test. -->
