@@ -8,6 +8,8 @@ This file tracks the framework. Catalogs and views built from the template keep 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
 ### Added
 - A copyable `template/` for a systems catalog, a view, or both: Markdown files whose folder layout is the structure, an `AGENTS.md` routing table, contribution rules, session setup, test questions, and `scripts/check.py`, a standard-library Python check (3.11 or newer) with its unit tests.
 - A fictional `example/`: the Harbor Line catalog of 25 systems and a view with two practices and one client engagement, in sibling checkouts.
