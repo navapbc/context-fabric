@@ -27,7 +27,7 @@
 ## 5. Gate
 
 - [x] 5.1 Replace gate stages that call `validate.sh`, `generate.sh` and `render-templates.sh` with the check on `template/` and `example/` and the check's unit tests; update `framework.json` tool pins (drop unused yq and jq stages, add minimum Python); verified with the native gate (the container gate was retired in 6.3 before it could run).
-- [ ] 5.2 Update the CI workflow so it no longer regenerates or stages files; verify a pushed branch's CI run is green.
+- [x] 5.2 Update the CI workflow so it no longer regenerates or stages files; verify a pushed branch's CI run is green.
 
 ## 6. Retire the document model
 
@@ -37,5 +37,5 @@
 
 ## 7. Release
 
-- [ ] 7.1 In a release-preparation pull request, move the Unreleased entries under a v0.4.0 heading in `docs/CHANGELOG.md`. A person tags and creates the release.
-- [ ] 7.2 Archive this change and replace the capability sentence in `openspec/config.yaml` with the new list (it must match `openspec/specs/`, so it changes at archive, not before); verify the retired capability specs are gone from `openspec/specs/`, the six new ones exist, and the proposal's rejected-alternatives section survived.
+- [x] 7.1 In a release-preparation pull request, move the Unreleased entries under a v0.4.0 heading in `docs/CHANGELOG.md`. A person tags and creates the release.
+- [x] 7.2 Archive this change and replace the capability sentence in `openspec/config.yaml` with the new list (it must match `openspec/specs/`, so it changes at archive, not before); verify the retired capability specs are gone from `openspec/specs/`, the six new ones exist, and the proposal's rejected-alternatives section survived.

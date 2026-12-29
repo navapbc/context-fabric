@@ -1,57 +1,31 @@
 # onboarding-and-maintenance-docs Specification
 
 ## Purpose
-Explain adoption choices, prerequisites and limits honestly, keep the documentation navigable and its evidence labeled as observed or not run, and let maintainers find the checked operational interface.
+Explain how to adopt the framework by copying the template, with its prerequisites and limits stated honestly; keep the documentation navigable and its evidence labeled as observed or not run; and give maintainers the exact commands that verify a change.
 
 ## Requirements
 
-### Requirement: Adoption choices explain their prerequisites and limits
+### Requirement: Adoption explains copying the template and its limits
+The entry guide SHALL state that the framework is public and can be cloned without organization membership before any clone instruction, SHALL explain that starting means copying `template/` with nothing to install, SHALL name the Python version the check needs, and SHALL keep adopter catalogs and views outside the framework checkout. A change made without running the check SHALL be described as unchecked.
 
-The entry guide SHALL state public access before clone instructions, offer clone,
-draft-only templates and the no-clone bundle with its actual availability and
-limitations, and keep adopter documents outside the framework checkout. It SHALL
-map Org, Bounded Context, Individual and solo starts to their skills, explain
-Individual lookup, and distinguish validation failures from skipped checks.
+#### Scenario: A reader without Python
+- **WHEN** a reader drafts pages or anchors without running the check
+- **THEN** the guide calls the result unchecked, not validated
 
-#### Scenario: An unauthenticated reader starts adoption
-
-- **WHEN** a signed-out reader opens the public framework entry guide
-- **THEN** the guide permits a public clone without organization membership or
-  authenticated gh and separately reports any inaccessible private adopter source
-
-#### Scenario: A reader chooses templates
-
-- **WHEN** the reader drafts from templates without validation tools
-- **THEN** the guide labels the result a draft, not validated, with no generated view
-
-### Requirement: Documentation is navigable and evidence is honest
-
-The repository SHALL provide an agent index whose local links resolve, authoring
-guidance grounded in the field contracts, and an experiments log that distinguishes
-observed results, paper evaluations, unrun walkthroughs and the colleague rehearsal.
-Owner approval and a successful colleague rehearsal SHALL precede outreach.
-
-#### Scenario: A required rehearsal has not run
-
-- **WHEN** the colleague or a fresh-session walkthrough is unavailable
-- **THEN** the log records not run and the required protocol rather than a pass
+### Requirement: The index resolves and evidence is honest
+The repository SHALL provide an agent index whose local links resolve, a conventions guide grounded in the rules the check enforces, and an experiments log that distinguishes observed results, paper evaluations, unrun walkthroughs and the colleague rehearsal. Owner approval and a successful colleague rehearsal SHALL precede outreach.
 
 #### Scenario: An agent follows the index
-
 - **WHEN** an agent follows any local Markdown link in llms.txt
 - **THEN** it reaches an existing repository file
 
-### Requirement: Maintainers can find the checked operational interface
+#### Scenario: A required rehearsal has not run
+- **WHEN** the colleague or a fresh-session walkthrough is unavailable
+- **THEN** the log records not run and the required protocol rather than a pass
 
-Maintenance documentation SHALL list script flags and finding codes in parity
-with their implementations, explain contract and generated-content ownership,
-and describe local releases, publication, OpenSpec upgrades, CI posture and wiki
-generation. Wiki guidance SHALL disclose actual egress scope and manual spend
-monitoring, and SHALL distinguish tested wrapper behavior from live acceptance.
+### Requirement: Maintainers can find the remaining maintenance commands
+`.github/CONTRIBUTING.md` SHALL give the commands to run the test suite, the catalog check and OpenSpec validation, say that the template's check is copied into adopters' checkouts and owned there, and describe framework releases, OpenSpec upgrades and what CI runs. There SHALL be no separate maintenance-interface document.
 
-#### Scenario: A maintainer prepares contributor wiki generation
-
-- **WHEN** the maintainer consults the maintenance interface
-- **THEN** it names the actual wrapper flags, account and egress approval,
-  manual spend ceiling, candidate review and import procedure, and pending live
-  evidence without claiming a filesystem sandbox or automatic currency limit
+#### Scenario: A maintainer looks up how to verify a change
+- **WHEN** the maintainer reads the contributing guide
+- **THEN** it names the exact commands CI runs, and running them locally gives the same result

@@ -18,12 +18,10 @@ context: |
   example/ is a fictional catalog and view. Nothing is generated.
 
   Capabilities this repository governs, one spec each:
-    org-contract, bounded-context-contract, individual-contract,
-    view-contract, view-generation, validation, release-mechanics,
-    individual-setup, skill-bundles, test-isolation, repository-entry, no-clone-bundle, repository-checks, context-estimation, human-reader, product-branding, onboarding-and-maintenance-docs, framework-versioning, and one per shipped skill.
-    (Until reset-to-markdown-catalog is archived; it replaces this list with
     systems-catalog, catalog-views, personal-setup, catalog-check,
-    catalog-template, catalog-skills and the unchanged ones.)
+    catalog-template, catalog-skills, repository-entry, repository-checks,
+    onboarding-and-maintenance-docs, test-isolation, product-branding,
+    framework-versioning.
 
   Conventions:
     - Catalogs and views are Markdown whose folder layout is the structure;
