@@ -161,6 +161,10 @@ class Docs(unittest.TestCase):
             with self.subTest(guide=str(guide.relative_to(ROOT))):
                 self.assertEqual(broken_links(guide), [])
 
+    def test_docs_folder_is_flat(self):
+        nested = [str(p.relative_to(ROOT)) for p in git_files("docs") if p.parent != ROOT / "docs"]
+        self.assertEqual(nested, [])
+
     def test_claude_md_imports_agents_md(self):
         claude = ROOT / "CLAUDE.md"
         self.assertFalse(claude.is_symlink())

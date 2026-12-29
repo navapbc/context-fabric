@@ -4,19 +4,9 @@ Copyright 2026 Nava PBC
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 It succeeds the Agentic Workspace Starter Kit, whose history stays reachable in
-this repository at tags v0.1.0 and v0.2.0 under the same license.
-
-Context Fabric is also the successor to the DMod Context Fabric component, which
-remains in service while this framework is built. Where both are in play, the
-earlier one is referred to as the DMod Context Fabric component; Context Fabric
+this repository at tags v0.1.0 and v0.2.0 under the same license. It also
+builds on an earlier internal component of the same name; Context Fabric
 unqualified means this framework.
 
-This repository is public so that a Nava program can read the framework without
-an access request. Every organization, system, person, and secret reference
-committed here is fictional or a placeholder; real facts live in adopters'
-own catalogs and views, outside this repository.
-
-The planning and research documents that produced this framework are
-deliberately not published here. They carry internal program and system detail
-that the framework itself does not, and they stay in the maintainer's local
-tree.
+Every organization, system, person and secret reference committed here is
+fictional or a placeholder.

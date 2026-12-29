@@ -14,7 +14,7 @@ Draft only from sources the person can open: their documents, wikis, repositorie
 
 ## What never goes in a checkout
 
-Credentials, secret-manager references, tokens, personal paths, names of people (write roles), personal data, real customer data, observed metric values, and anything an assistant produced as output. Never ask for, accept or print a secret value.
+Credentials, secret-manager references, tokens, personal paths, names of people (write roles), personal data, real customer data, observed metric values, and anything an assistant produced as output; the checkout's `docs/rules.md` is the full reference. Never ask for, accept or print a secret value.
 
 ## The check
 

@@ -17,21 +17,20 @@ Maintained by Jose Oyola-Sepulveda.
 
 Every new teammate, project and agent session starts by working out which
 systems are involved, how to get access, and where the right page, board or
-repository lives. Context Fabric writes that down once, in plain Markdown that
-an AI agent reads directly. There is nothing to generate and nothing to
-install.
+repository lives. Context Fabric writes that down once, in plain Markdown an
+AI agent reads directly, so the next person or session starts from the answer.
+There is nothing to generate and nothing to install.
 
 It has three parts:
 
 - A **catalog**: one page per system, saying how to request access, connect,
-  sign in, check access and query it, with the preferred interface first.
+  sign in, check access and query it.
 - A **view**: one folder per unit (a product, practice, team or engagement)
-  holding the links that unit needs, called anchors. A view points at the
-  catalog for connection steps instead of repeating them, and can live beside
-  the catalog or in its own repository.
-- **Personal setup**: one line in your own assistant instructions and, where a
-  system page calls for a token, an environment file named after that page.
-  Nothing personal goes in a shared repository.
+  holding the links that unit needs. A view points at the catalog for
+  connection steps instead of repeating them.
+- **Personal setup**: one line in your own assistant instructions, and an
+  environment file for any system that needs a token. Nothing personal goes in
+  a shared repository.
 
 ```text
 org-systems/                    org-views/
@@ -41,17 +40,21 @@ org-systems/                    org-views/
                                   shared/org-wiki.md
 ```
 
-One small check, `scripts/check.py`, keeps it honest: links only to hosts the
-catalog names, shared anchors that stay identical, and no secrets, personal
-paths or names.
+One small check, `scripts/check.py`, catches mistakes before they are
+committed: links to hosts the catalog does not name, shared links that have
+drifted apart, and secrets, personal paths or names. The
+[rules](template/docs/rules.md) list everything it enforces.
 
-## Inspect the fictional example
+## Try the fictional example
 
 [`example/`](example/) holds Harbor Line Consulting, a fictional firm: a
 [catalog of 25 systems](example/harbor-systems/systems/) and a
 [view](example/harbor-views/AGENTS.md) with two practices and one client
-engagement. Read it on GitHub; it needs no installation. Every host ends in
-`.invalid`.
+engagement. Every host ends in `.invalid`.
+
+Read it on GitHub, or start an agent session in `example/harbor-views` and ask
+"where is the delivery playbook?". The answer key is in its
+`docs/test-questions.md`; don't show it to the agent.
 
 ## Start one task
 
@@ -60,62 +63,44 @@ view by copying [`template/`](template/). Reading and drafting need nothing
 installed. Running the check needs Python 3.11 or newer; a change you could not
 check is a draft, not a checked change.
 
-## Where it helps
+## Who it helps
 
-- [For individuals](docs/marketing/use-cases.md#for-individuals): get oriented
-  for one briefing, handoff or change.
-- [For teams](docs/marketing/use-cases.md#for-teams): keep a unit's links and
-  access steps current for recurring work.
-- [For organizations](docs/marketing/use-cases.md#for-organizations): one
-  catalog of systems, many views over it.
-
-These are use cases, not required adoption stages.
+- **One person.** Use a view to prepare a briefing, find the systems behind a
+  change or get oriented before a handoff. If no view exists, start one from
+  the template with only the systems your task needs.
+- **A team.** When onboarding, handoffs or incidents keep sending people
+  hunting for the same pages, keep those links in one unit. Agree who maintains
+  it; anyone who finds a wrong link fixes it on a branch.
+- **An organization.** Keep one catalog of systems with many views over it. A
+  platform team maintains how to reach each system; products, practices and
+  engagements maintain their own views. Existing tools still control access.
 
 ## Repository map
 
 | Path | What it holds |
 |---|---|
-| [`START-HERE.md`](START-HERE.md) | The decision table of skills and the complete first-use prompt |
-| [`AGENTS.md`](AGENTS.md) | Thin routing for agents using or changing the repository |
-| [`template/`](template/) | The skeleton to copy for a new catalog or view, including the check |
+| [`START-HERE.md`](START-HERE.md) | The decision table of skills and the first-use prompt |
+| [`template/`](template/) | The skeleton to copy for a new catalog or view, with its [rules](template/docs/rules.md) and check |
 | [`example/`](example/) | The fictional Harbor Line catalog and view |
 | [`.agents/skills/`](.agents/skills/) | The six skills, mirrored at `.claude/skills/` |
-| [`docs/`](docs/) | Conventions, migration from 0.3 and product guidance |
-| [`tests/`](tests/) | The repository's own tests (not needed to use Context Fabric) |
-| [`openspec/`](openspec/) | Specification changes for framework development |
-
-For the rules, read [conventions](docs/conventions.md). Upgrading from the YAML
-document model? Read [migrating from 0.3](docs/migrating-from-0.3.md).
-Framework contributors start with [Contributing](.github/CONTRIBUTING.md).
-Tools can use [llms.txt](llms.txt) as a compact index.
+| [`docs/`](docs/) | [Migrating from 0.3](docs/migrating-from-0.3.md), [PR attribution](docs/pr-attribution.md), [experiments](docs/experiments.md), [how it was built](docs/how-it-was-built.md) and the [changelog](docs/CHANGELOG.md) |
+| [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt) | Routing and an index for agents |
+| [`tests/`](tests/), [`openspec/`](openspec/) | The repository's own tests and specifications; contributors start at [Contributing](.github/CONTRIBUTING.md) |
 
 ## Status
 
 Context Fabric is pre-release. Version 0.4 replaced the YAML document model of
 0.3 with plain Markdown, after an adopter showed the simpler model kept
-everything its people and agents used. Wider outreach is waiting on a trial run
-by someone outside the maintainer team; see the
-[experiments log](docs/experiments/README.md).
+everything its people and agents used. Wider outreach waits on a trial run by
+someone outside the maintainer team; see [experiments](docs/experiments.md).
 
-## How I built this
+## How it was built
 
-I developed Context Fabric over months of practical use and testing, with
-teammates helping uncover problems outside my own workflow. It was vibe
-coded: agents wrote large portions of the code, tests and docs under my
-direction. I have no training or expertise in writing code and make no claims
-about its security; security reviews are welcome. The
-[development disclosure](docs/marketing/development-disclosure.md) has the full
-account: my vision, the stack and AI tooling, and how we shared the work.
-
-## Optional PR attribution
-
-When Context Fabric informs a change, a project can add a small logo or text
-footer to its PR, or turn attribution off. See
-[PR attribution](docs/pr-attribution.md). Searchable attribution helps discover
-examples of use; it is not usage analytics.
+Agents wrote large portions of the code, tests and docs under my direction. I
+have no training or expertise in writing code and make no claims about its
+security; security reviews are welcome. [How it was built](docs/how-it-was-built.md)
+has the full account.
 
 ## License
 
-Apache-2.0. See `LICENSE` and `NOTICE`. Shipped context examples are fictional;
-the public maintainer credit identifies the project's steward. The planning and
-research documents that produced the framework are not published here.
+Apache-2.0. See `LICENSE` and `NOTICE`.

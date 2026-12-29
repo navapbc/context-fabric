@@ -22,6 +22,6 @@ Roles, not names. Never include credentials, secret-manager references, personal
 
 ## Using it
 
-Clone `harbor-systems` and `harbor-views` side by side. In your personal instructions, add one line pointing at this checkout's `AGENTS.md`; see the template's [session setup](../../template/docs/session-setup.md).
+Clone `harbor-systems` and `harbor-views` side by side. In your personal instructions, add one line pointing at this repository's `AGENTS.md`; see the template's [session setup](../../template/docs/session-setup.md).
 
 Run the check from the framework checkout: `python3 template/scripts/check.py --root example/harbor-views`. It finds `harbor-systems` beside this folder.

@@ -8,6 +8,16 @@ This file tracks the framework. Catalogs and views built from the template keep 
 
 ## [Unreleased]
 
+### Added
+- `template/docs/rules.md`: one reference for page and anchor formats, sharing, what never goes in a repository, and what the check enforces. The template's contributing guide now links it instead of restating it.
+
+### Changed
+- Use cases moved into the README, the experiments log moved to `docs/experiments.md` and covers only the current model, and the development disclosure moved to `docs/how-it-was-built.md`. `docs/` has no subfolders.
+- The template README no longer carries one-time setup steps; the skills own them.
+
+### Removed
+- `docs/conventions.md` (now `template/docs/rules.md`), `docs/session-setup.md` (each catalog and view carries its own), `docs/marketing/use-cases.md` and `docs/solutions/`.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
