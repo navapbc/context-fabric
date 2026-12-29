@@ -2,24 +2,21 @@
 
 > Connected context that supports work across people, domains, and agents.
 
-Start with a task in the entry guide. For existing context, use the named view's
-instruction and the practitioner's Individual document; this index is not an
-additional task-time reading requirement.
+Plain Markdown that tells agents how to reach an organization's systems (a catalog) and which links each unit needs (views), with personal setup kept on each person's machine.
 
-- [Start here](START-HERE.md): assisted tasks, existing-view reuse and local skill access.
-- [Use cases](docs/marketing/use-cases.md): individual, team and organizational starting points.
-- [Tool routes](docs/tool-routes.md): route choices, checkout and bundle setup, bindings and tool requirements.
-- [Review and rehearsal](docs/review-and-rehearsal.md): owner review, colleague entry point and revision-specific acceptance.
+- [Start here](START-HERE.md): the decision table of skills and the first-use prompt.
 - [Repository agent routing](AGENTS.md): maintainer versus product-work entry.
-- [Authoring](docs/authoring.md): field meanings, evidence and limitation levels.
-- [Maintenance interface](docs/maintenance-interface.md): agent reference for scripts and operations.
-- [Secret references](docs/secret-references.md): bounded credential handling.
+- [Conventions](docs/conventions.md): layout, anchors, sharing, splitting checkouts and what the check enforces.
+- [Template](template/README.md): the skeleton to copy for a new catalog or view.
+- [Example view](example/harbor-views/AGENTS.md): the fictional Harbor Line view.
+- [Example catalog](example/harbor-systems/AGENTS.md): the fictional Harbor Line catalog.
+- [Migrating from 0.3](docs/migrating-from-0.3.md): from Org, Bounded Context and Individual documents.
+- [Use cases](docs/marketing/use-cases.md): individual, team and organizational starting points.
 - [Experiments](docs/experiments/README.md): observations, limits and pending tests.
 - [Contributing](.github/CONTRIBUTING.md): spec-driven framework changes and verification.
-- [Org template](templates/org.TEMPLATE.yaml): draft shared systems and interfaces.
-- [Bounded Context template](templates/bounded-context.TEMPLATE.yaml): draft a working set.
-- [Individual template](templates/individual.TEMPLATE.yaml): private local bindings.
-- [Org development skill](.agents/skills/develop-org/SKILL.md): search before authoring.
-- [Bounded Context skill](.agents/skills/develop-bounded-context/SKILL.md): extend shared facts.
-- [Individual setup skill](.agents/skills/setup-individual/SKILL.md): machine and solo setup.
-- [Validation skill](.agents/skills/validate-and-generate/SKILL.md): checks, views and releases.
+- [Start here skill](.agents/skills/start-here/SKILL.md): routes to the right skill.
+- [Describe systems skill](.agents/skills/describe-systems/SKILL.md): catalog pages.
+- [Build a view skill](.agents/skills/build-view/SKILL.md): units and anchors.
+- [Personal setup skill](.agents/skills/personal-setup/SKILL.md): one instruction line and token files.
+- [Handle corrections skill](.agents/skills/handle-corrections/SKILL.md): fix as you go.
+- [Keep current skill](.agents/skills/keep-current/SKILL.md): checks, review and sweeps.

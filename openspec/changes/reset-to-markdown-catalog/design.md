@@ -11,7 +11,7 @@ The repository is public. Nothing from the adopter's private catalog is copied; 
 **Goals:**
 - A person can start a catalog or view by copying a folder, and the check passes on the copy.
 - The example makes the many-systems problem visible: a catalog large enough that routing and shared anchors matter.
-- The repository after the change is small enough that one maintainer can read all of it (target: under 5k lines excluding `openspec/` and `openwiki/`).
+- The repository after the change is small enough that one maintainer can read all of it (target: under 5k lines excluding `openspec/`).
 
 **Non-Goals:**
 - Automated conversion from `v0.3.0` documents. The guide is enough for the number of adopters, and a converter would be a new generator.
@@ -23,8 +23,8 @@ The repository is public. Nothing from the adopter's private catalog is copied; 
 ### Layout after the change
 
 ```
-README.md  START-HERE.md  AGENTS.md  llms.txt  framework.json
-docs/        conventions.md, session-setup.md, migrating-from-0.3.md, maintenance-interface.md
+README.md  START-HERE.md  AGENTS.md  llms.txt
+docs/        conventions.md, session-setup.md, migrating-from-0.3.md, pr-attribution.md, CHANGELOG.md
 template/    the copyable skeleton (a catalog and a view in one checkout)
   README.md  AGENTS.md  CONTRIBUTING.md  .github/  .pre-commit-config.yaml
   systems/<prefix>-<system>.md      one starter page
@@ -36,7 +36,7 @@ example/     fictional, two checkouts side by side
   harbor-systems/                   the catalog (about 25 pages)
   harbor-views/                     the view: units/engineering, units/product, units/meridian-claims-intake, shared/
 .agents/skills/ (mirrored at .claude/skills/)  six skills
-openspec/  openwiki/  tests/  .github/
+openspec/  tests/test_repo.py  .github/
 ```
 
 `units/` is the neutral folder name in the template; an adopter may rename it (`products/`, `practices/`) by setting `units_dir` in `check.toml`. The adopter's own checkout used `products/` and `team/`, which the template's `units/` and `shared/` generalize.
@@ -53,7 +53,9 @@ The check is a single file with no imports outside the standard library, so a co
 
 ### Gate
 
-The existing containerized gate and `tests/run.sh` stay. Stages that call `validate.sh`, `generate.sh` and `render-templates.sh` are replaced by: the check on `template/` and on `example/` (with the sibling catalog), `python3 -m unittest` on the check's tests, and the existing shellcheck, check-skills, scan-skills, identity screening and `openspec validate`. `framework.json` drops yq and jq pins it no longer needs and adds the minimum Python.
+The shell harness is replaced, not trimmed. `tests/test_repo.py` (standard library only) runs the catalog check on `template/` and both example checkouts, checks the six skills and their mirrors, resolves relative links, screens identities and confirms example hosts end in `.invalid`. `template/tests` stays as the check's own unit tests. CI runs both, a pinned gitleaks scan and `openspec validate --all --strict`; `.pre-commit-config.yaml` offers the same locally. Removed with it: the container gate, the finding-code registry, the hook installer, the skill content scanner, the version script, the attribution formatter and the contributor-wiki generator.
+
+Alternative: keep `tests/run.sh` with fewer stages. Rejected because the runner, its helpers and their own tests were most of the code, and Python is already required.
 
 ### Skills
 
@@ -65,7 +67,7 @@ New things land first and pass the gate while the old model is still present; re
 
 ### Versioning
 
-The release is breaking. `scripts/framework-version.sh` recommends the number under the rule in `docs/maintenance-interface.md` (a minor bump while the major version is 0). Contract integers in `framework.json` are removed with the contracts; the script's contract comparison is adjusted to tolerate their absence.
+The release is breaking: v0.4.0, a minor bump while the major version is 0. The version lives only in the changelog heading and the tag; `framework.json` goes because its contracts, lookup and tool pins are gone.
 
 ## Follow-on: first organization catalog
 
@@ -78,14 +80,13 @@ After this change is released, the maintainers will build the first real catalog
 - [Shared-anchor copies grow with units] → The check keeps them identical; anchors shared by most units move to `shared/`, and the conventions doc says when.
 - [Less machine-readable structure] → Nothing consumes the YAML today. If a consumer appears, a parser over the fixed Markdown shapes is small and can come later.
 - [`tomllib` needs Python 3.11+] → Stated in the template README and checked at start with a clear message; macOS users without it install via their package manager. Alternative was hand-parsed `key = value` config, kept as a fallback only if this proves a real barrier.
-- [Identity screening weakens when real product names appear] → The example uses tool types, not product names, and `.invalid` hosts; the existing screen continues to run on `example/` and `template/`.
+- [Identity screening weakens when real product names appear] → The example uses tool types, not product names, and `.invalid` hosts; the test suite's identity screen runs on `example/` and `template/`.
 
 ## Migration Plan
 
-1. Land the change on `main` through one pull request with the commit order above; the containerized gate passes on each commit.
-2. Run `scripts/framework-version.sh` in a release-preparation pull request; a person tags and creates the release.
-3. Regenerate `openwiki/`.
-4. Rollback: revert the merge commit; `v0.3.0` remains tagged regardless.
+1. Land the change on `main` through one pull request with the commit order above; CI passes.
+2. In a release-preparation pull request, move the Unreleased entries under a v0.4.0 heading; a person tags and creates the release.
+3. Rollback: revert the merge commit; `v0.3.0` remains tagged regardless.
 
 ## Open Questions
 

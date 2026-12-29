@@ -23,3 +23,10 @@ When an agent finds a wrong or moved link while using a view, it SHALL tell the 
 #### Scenario: Moved dashboard
 - **WHEN** an anchor's dashboard has moved and the person agrees to fix it
 - **THEN** the agent edits the anchor on its own branch, runs the check and opens a pull request
+
+### Requirement: Shared rules have one owner
+The start-here skill SHALL own a shared-rules reference stating where new checkouts live, how inaccessible sources become gaps, what never goes in a checkout, what the check's exit codes mean (2 is not a pass), and that changes go on a new branch through a pull request. Other skills SHALL link to it instead of restating these rules.
+
+#### Scenario: A skill needs the privacy rule
+- **WHEN** build-view tells an agent what may not go in an anchor
+- **THEN** it links the shared rules rather than repeating them

@@ -2,65 +2,43 @@
 
 A small footer can make work informed by Context Fabric easier to discover.
 It is optional. Add it only when the framework or one of its views materially
-informed the change. It does not certify the change or replace evidence and
-review.
+informed the change. It does not certify the change, replace evidence and
+review, or grant any authority to publish.
 
-## Choose your preference
+## Pick a footer
 
-Store a shared preference in your project's `.context-fabric/branding.yaml`:
+Paste one of these at the end of a pull request body. Leaving it out is the
+"off" setting. The comment markers let you or an agent find and remove it later.
 
-```yaml
-pr_attribution: logo
+Logo:
+
+```markdown
+<!-- context-fabric-attribution:start -->
+
+---
+Context informed by [Context Fabric](https://github.com/navapbc/context-fabric).
+
+<a href="https://github.com/navapbc/context-fabric"><img src="https://raw.githubusercontent.com/navapbc/context-fabric/main/assets/brand/wordmark.png" alt="Context Fabric" width="180"></a>
+<!-- context-fabric-attribution:end -->
 ```
 
-Choose `logo`, `text`, or `off`. A personal preference can live in
-`.context-fabric/branding.local.yaml`; add that path to the project's
-`.gitignore` before creating it. The formatter searches only the selected
-project, never your home folder or other context documents.
+Text only:
 
-Precedence is a per-call `--style`, then `CONTEXT_FABRIC_PR_ATTRIBUTION`, then an
-explicit `--config` file or the local/shared project files, then `logo`.
-An explicit config replaces automatic file selection. Selected invalid
-configuration fails before output; an explicit style can override it.
-The logo default applies only when this optional formatter is invoked.
+```markdown
+<!-- context-fabric-attribution:start -->
 
-## Add, change or remove the footer
-
-Run the helper from the project whose preference should apply, using the
-framework's known path:
-
-```bash
-# Produce a footer, or explicitly choose a text-only footer.
-bash framework/scripts/pr-attribution.sh --style text
-
-# Compose a body while preserving its existing text and unrelated attribution.
-bash framework/scripts/pr-attribution.sh --body pr-body.md > pr-body-next.md
-
-# Remove our managed footer and restore the original body.
-bash framework/scripts/pr-attribution.sh --style off --body pr-body-next.md > pr-body-restored.md
+---
+Context informed by [Context Fabric](https://github.com/navapbc/context-fabric).
+<!-- context-fabric-attribution:end -->
 ```
 
-Use a different output file from the input; shell redirection to the same file
-would truncate it before the formatter reads it. A nonempty body must end with
-a newline. The helper validates its start/end markers, replaces rather than
-duplicates its own footer, and rejects malformed or multiple blocks.
+A project that wants a standing choice can say so in its own `AGENTS.md`, for
+example "PR attribution: text" or "PR attribution: off". For an agent, add:
 
-Use `--project-root` when running from another directory. For a pre-merge
-preview, `--asset-ref` can name a published commit containing the artwork.
-The default image URL follows `main`; it becomes available once this change
-lands. The text style is independent of image availability.
-
-The helper writes Markdown to stdout and changes no files or remote PRs.
-Publishing still requires the caller's authorization. It does not install hooks,
-modify another tool's cached skills, change generated instructions, or read
-Individual documents. Other tools' footer settings remain independent.
-
-For an agent's existing PR workflow, add this instruction to that workflow:
-
-> When Context Fabric materially informs an authorized PR, compose its body
-> with the known framework's pr-attribution helper and the target project's
-> preference. Inspect the result before publishing. Respect logo, text and off,
-> preserve other attribution, and do not infer publication permission from the helper.
+> When Context Fabric materially informs an authorized PR, add the footer the
+> project's AGENTS.md chooses (logo if it says nothing, none if it says off).
+> Keep one footer, preserve other attribution, and do not treat the footer as
+> permission to publish.
 
 ## Discover examples of use
 

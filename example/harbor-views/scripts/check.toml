@@ -1,0 +1,8 @@
+# Settings for the template's scripts/check.py. In a real view the check lives
+# beside this file; the example shares the template's copy.
+prefix = "harbor"
+units_dir = "units"
+shared_dir = "shared"
+# The catalog is a sibling checkout.
+catalog = "harbor-systems"
+doc_hosts = []

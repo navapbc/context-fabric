@@ -1,0 +1,4 @@
+# Settings for the template's scripts/check.py. In a real catalog the check lives
+# beside this file; the example shares the template's copy.
+prefix = "harbor"
+doc_hosts = []

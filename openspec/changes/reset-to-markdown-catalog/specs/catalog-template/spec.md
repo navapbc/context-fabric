@@ -14,8 +14,8 @@ The framework SHALL ship a skeleton that a person copies into a new repository t
 The framework SHALL ship a fully fictional example with one catalog of at least 20 systems spanning commercial tools and in-house APIs, using only reserved `.invalid` hosts, and at least three units on at least two axes (for example practices and a client engagement), with at least one shared anchor. The example SHALL pass the check and its test questions.
 
 #### Scenario: Example kept honest
-- **WHEN** the repository gate runs
-- **THEN** the check passes on the example and any real host or identity in it fails the gate
+- **WHEN** the repository test suite runs
+- **THEN** the check passes on the example and any real host or identity in it fails the suite
 
 ### Requirement: Migration from the document model
 The framework SHALL document how each part of a `v0.3.0` Org, Bounded Context and Individual document maps to the new catalog pages, views and personal setup, and SHALL keep `v0.3.0` tagged as the last release of the document model.

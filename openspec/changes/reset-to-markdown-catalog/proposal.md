@@ -28,15 +28,19 @@ An adopter built its context on this framework, then rebuilt it as plain Markdow
 
 ### Modified Capabilities
 
-- `repository-checks`: the gate no longer starts schema tools.
-- Retired entirely (all requirements removed): `org-contract`, `bounded-context-contract`, `individual-contract`, `view-contract`, `view-generation`, `validation`, `release-mechanics`, `individual-setup`, `setup-individual-skill`, `develop-org-skill`, `develop-bounded-context-skill`, `validate-and-generate-skill`, `skill-bundles`, `no-clone-bundle`, `human-reader`, `context-estimation`.
-
-Unchanged: `repository-entry`, `product-branding`, `test-isolation`, `framework-versioning`, `onboarding-and-maintenance-docs`, `start-here-skill`, `handle-corrections-skill`. Their requirements still hold; the files they point at are rewritten.
+- `repository-checks`: the shell test harness, container gate, finding-code registry, hook installer and skill scanner are replaced by one standard-library Python test suite, a gitleaks scan and `openspec validate` in CI.
+- `test-isolation`: tests copy plain files into a temporary directory instead of copying Git state.
+- `framework-versioning`: the version is a changelog heading and a tag; `framework.json` and the version script are removed.
+- `product-branding`: PR attribution becomes text to copy; the formatter script is removed.
+- `repository-entry`: the README, Start here, agent routing and index describe the catalog model; the runtime-root, bundle and tool-route requirements are removed.
+- `onboarding-and-maintenance-docs`: adoption means copying the template; maintenance docs cover the remaining scripts.
+- Retired entirely (all requirements removed): `org-contract`, `bounded-context-contract`, `individual-contract`, `view-contract`, `view-generation`, `validation`, `release-mechanics`, `individual-setup`, `setup-individual-skill`, `develop-org-skill`, `develop-bounded-context-skill`, `validate-and-generate-skill`, `skill-bundles`, `no-clone-bundle`, `human-reader`, `context-estimation`, `start-here-skill`, `handle-corrections-skill` (the last two are superseded by `catalog-skills`).
 
 ## Rejected alternatives
 
 - **Start a new repository and archive this one.** It loses the history, the public URL adopters already pin, the issue record and the OpenSpec archive, which is the only public record of why earlier choices were made. Nothing about the new model needs a new home.
 - **Keep the old model in a `legacy/` folder on `main`.** Everything on `main` stays in the gate, the docs and the reader's path, so the maintenance cost this change removes would stay. The `v0.3.0` tag already preserves it exactly.
+- **Keep the shell test harness and trim it.** About 4,300 lines of Bash tested the old validator, the generator and the harness itself. Every check the Markdown model needs fits in one Python file, and Python is already required by the catalog check.
 - **Keep YAML as the source and render Markdown from it.** That keeps the generator, the schemas and the edit-render-commit loop, which were the cost. The adopter showed agents read hand-written Markdown directly with no loss.
 - **Resolve shared anchors by reference instead of copying them.** References need a resolver or a generator. Identical copies that the check compares are readable in place and cost one line per extra unit.
 - **Link separate checkouts with git submodules or vendoring.** Both add commands people get wrong and pin stale copies. Sibling checkouts named in `AGENTS.md`, with the check reading the catalog when it is present, need nothing new.
@@ -48,5 +52,5 @@ Unchanged: `repository-entry`, `product-branding`, `test-isolation`, `framework-
 
 - Removes most of `scripts/`, all of `schemas/`, `templates/`, `documents/`, `views/`, `reader/`, the bundle tooling and their tests; rewrites `README.md`, `START-HERE.md`, `AGENTS.md`, `llms.txt`, `.github/CONTRIBUTING.md`, `openspec/config.yaml`'s context, and the six skills under `.agents/skills/` (mirrored at `.claude/skills/`).
 - Adds `template/` (the skeleton, including `scripts/check.py` and its tests) and `example/` (the fictional catalog and views), plus `docs/migrating-from-0.3.md`.
-- Adopters on `v0.3.0` keep working on that tag. The next release is breaking; `scripts/framework-version.sh` recommends its number under the existing rule.
-- `openwiki/` is regenerated after the change lands.
+- Removes `scripts/` entirely, the shell tests, the container gate, `framework.json`, `docs/maintenance-interface.md`, `openwiki/` and the unfinished `add-contributor-wiki` change; adds `tests/test_repo.py`.
+- Adopters on `v0.3.0` keep working on that tag. The next release is breaking: a minor bump to v0.4.0 under the rule in `.github/CONTRIBUTING.md`.
